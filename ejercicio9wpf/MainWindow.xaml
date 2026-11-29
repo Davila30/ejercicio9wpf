@@ -1,142 +1,28 @@
 ﻿<Window x:Class="ejercicio9wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:ejercicio9wpf"
-        mc:Ignorable="d"
-        Title="Ejercicios WPF - TextBlock"
-        Height="580" Width="820"
-        MinHeight="480" MinWidth="640"
+        Title="Menú de ejercicios WPF" Height="560" Width="440"
+        MinHeight="480" MinWidth="380"
         WindowStartupLocation="CenterScreen">
-    <Window.Resources>
-        <DrawingImage x:Key="ContactIcon">
-            <DrawingImage.Drawing>
-                <DrawingGroup>
-                    <GeometryDrawing Brush="#2563EB"
-                                     Geometry="M12,0 C5.37,0 0,5.37 0,12 C0,18.63 5.37,24 12,24 C18.63,24 24,18.63 24,12 C24,5.37 18.63,0 12,0 Z" />
-                    <GeometryDrawing Brush="White"
-                                     Geometry="M12,5.5 C9.8,5.5 8,7.3 8,9.5 C8,11.7 9.8,13.5 12,13.5 C14.2,13.5 16,11.7 16,9.5 C16,7.3 14.2,5.5 12,5.5 Z M12,15 C8.7,15 6,16.7 6,18.75 L6,20 L18,20 L18,18.75 C18,16.7 15.3,15 12,15 Z" />
-                </DrawingGroup>
-            </DrawingImage.Drawing>
-        </DrawingImage>
-    </Window.Resources>
     <Grid Background="#F4F7FB">
-        <TabControl Margin="14">
-            <TabItem Header="1 · TextBlock y Button">
-                <StackPanel Margin="24">
-                    <TextBlock Text="Un TextBlock dentro de un botón puede combinar fragmentos con formato distinto."
-                               TextWrapping="Wrap" Margin="0,0,0,18" />
-                    <Button HorizontalAlignment="Left" Padding="14,8">
-                        <TextBlock>
-                            <Run Text="Texto verde " Foreground="Green" />
-                            <Run Text="y azul " Foreground="Blue" />
-                            <Run Text="sin formato" />
-                        </TextBlock>
-                    </Button>
-                </StackPanel>
-            </TabItem>
-            <TabItem Header="2 · Solo C#">
-                <ContentControl x:Name="CodeOnlyExerciseHost" />
-            </TabItem>
-            <TabItem Header="3 · Evento bubbling">
-                <StackPanel Button.Click="ParentStackPanel_Click" Margin="24">
-                    <TextBlock Text="El evento Click del botón también llega al StackPanel contenedor."
-                               TextWrapping="Wrap" Margin="0,0,0,18" />
-                    <Button Content="Pulsa para ver el recorrido del evento"
-                            HorizontalAlignment="Left" Padding="14,8"
-                            Click="InnerButton_Click" />
-                    <TextBlock x:Name="BubbleResult" Margin="0,18,0,0"
-                               TextWrapping="Wrap" Foreground="#1D4ED8" />
-                </StackPanel>
-            </TabItem>
-            <TabItem Header="4 · Texto con colores">
-                <StackPanel Margin="24">
-                    <TextBlock Text="TextBlock con margen de 10 y varias líneas de colores:" Margin="0,0,0,12" />
-                    <TextBlock Margin="10" FontSize="18" TextWrapping="Wrap">
-                        <Run Text="Primera línea en rojo." Foreground="Red" />
-                        <LineBreak />
-                        <Run Text="Segunda línea en verde." Foreground="Green" />
-                        <LineBreak />
-                        <Run Text="Tercera línea en azul." Foreground="Blue" />
-                    </TextBlock>
-                </StackPanel>
-            </TabItem>
-            <TabItem Header="5 · Hipervínculo">
-                <StackPanel Margin="24">
-                    <TextBlock Text="Un hipervínculo puede formar parte del contenido de un TextBlock:"
-                               TextWrapping="Wrap" Margin="0,0,0,12" />
-                    <TextBlock FontSize="16">
-                        <Run Text="Visita la documentación de " />
-                        <Hyperlink NavigateUri="https://learn.microsoft.com/dotnet/desktop/wpf/"
-                                   RequestNavigate="OpenWebLink">WPF en Microsoft Learn</Hyperlink>
-                        <Run Text="." />
-                    </TextBlock>
-                </StackPanel>
-            </TabItem>
-            <TabItem Header="6 · Icono de ventana">
-                <StackPanel Margin="24">
-                    <TextBlock Text="Abre una ventana de ejemplo con un icono personalizado."
-                               TextWrapping="Wrap" Margin="0,0,0,16" />
-                    <Button Content="Abrir ventana con icono" HorizontalAlignment="Left"
-                            Padding="14,8" Click="OpenIconWindow_Click" />
-                </StackPanel>
-            </TabItem>
-            <TabItem Header="7 · Excepciones">
-                <StackPanel Margin="24">
-                    <TextBlock Text="El botón provoca una excepción de índice y la captura para evitar que la aplicación se cierre."
-                               TextWrapping="Wrap" Margin="0,0,0,16" />
-                    <Button Content="Probar excepción capturada" HorizontalAlignment="Left"
-                            Padding="14,8" Click="ThrowAndCatchException_Click" />
-                    <TextBlock Margin="0,18,0,0" TextWrapping="Wrap" Foreground="#7F1D1D"
-                               Text="Sin capturarla, una excepción no controlada en el hilo de la interfaz puede cerrar la aplicación." />
-                </StackPanel>
-            </TabItem>
-            <TabItem Header="8 · Run y Span">
-                <StackPanel Margin="24">
-                    <TextBlock Text="Span agrupa fragmentos para compartir formato; Run aplica formato a su propio texto."
-                               TextWrapping="Wrap" Margin="0,0,0,16" />
-                    <TextBlock FontSize="18" TextWrapping="Wrap">
-                        <Span Foreground="#7C3AED" FontWeight="SemiBold">
-                            <Run Text="Este Span agrupa " />
-                            <Run Text="varios fragmentos" />
-                        </Span>
-                        <Run Text="; este Run mantiene el estilo general. " />
-                        <Hyperlink NavigateUri="https://learn.microsoft.com/dotnet/desktop/wpf/"
-                                   RequestNavigate="OpenWebLink">
-                            <Run Text="Este enlace es otro elemento en línea." />
-                        </Hyperlink>
-                    </TextBlock>
-                    <TextBlock Margin="0,20,0,0" FontSize="16">
-                        <Run Text="Run fuera del Span: " />
-                        <Run Text="solo este fragmento está en negrita." FontWeight="Bold" />
-                    </TextBlock>
-                </StackPanel>
-            </TabItem>
-            <TabItem Header="9 · Label">
-                <Grid Background="#F4F7FB">
-                    <Border Background="White" CornerRadius="12" Padding="24" Margin="24">
-                        <Label Padding="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,20" VerticalAlignment="Center">
-                                    <Image Source="{StaticResource ContactIcon}"
-                                           Width="32" Height="32" Margin="0,0,12,0" />
-                                    <TextBlock Text="Información de contacto"
-                                               FontSize="20" FontWeight="SemiBold"
-                                               VerticalAlignment="Center" Foreground="#1F2937" />
-                                </StackPanel>
-                                <Button Content="Ver contacto"
-                                        HorizontalAlignment="Left"
-                                        Padding="18,9"
-                                        Background="#2563EB"
-                                        Foreground="White"
-                                        BorderThickness="0"
-                                        Click="ContactButton_Click" />
-                            </StackPanel>
-                        </Label>
-                    </Border>
-                </Grid>
-            </TabItem>
-        </TabControl>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24">
+                <TextBlock Text="Desarrollo de interfaces · WPF"
+                           FontSize="22" FontWeight="Bold" Foreground="#1F2937"
+                           Margin="0,0,0,6" />
+                <TextBlock Text="Selecciona un ejercicio para abrir su ventana."
+                           FontSize="14" Foreground="#4B5563" Margin="0,0,0,18" />
+                <Button Content="Ejercicio 1 · Button y WrapPanel en XAML" Click="OpenEjercicio1_Click" Margin="0,3" Padding="12,8" />
+                <Button Content="Ejercicio 2 · Button y WrapPanel en C#" Click="OpenEjercicio2_Click" Margin="0,3" Padding="12,8" />
+                <Button Content="Ejercicio 3 · Evento bubbling" Click="OpenEjercicio3_Click" Margin="0,3" Padding="12,8" />
+                <Button Content="Ejercicio 4 · Texto con colores" Click="OpenEjercicio4_Click" Margin="0,3" Padding="12,8" />
+                <Button Content="Ejercicio 5 · Hipervínculo" Click="OpenEjercicio5_Click" Margin="0,3" Padding="12,8" />
+                <Button Content="Ejercicio 6 · Hipervínculo e icono" Click="OpenEjercicio6_Click" Margin="0,3" Padding="12,8" />
+                <Button Content="Ejercicio 7 · Excepción sin captura" Click="OpenEjercicio7_Click" Margin="0,3" Padding="12,8" />
+                <Button Content="Ejercicio 7 · Excepción con captura" Click="OpenEjercicio7Captura_Click" Margin="0,3" Padding="12,8" />
+                <Button Content="Ejercicio 8 · Span, Run e Hyperlink" Click="OpenEjercicio8_Click" Margin="0,3" Padding="12,8" />
+                <Button Content="Ejercicio 9 · Label e información de contacto" Click="OpenEjercicio9_Click" Margin="0,3" Padding="12,8" />
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Window>

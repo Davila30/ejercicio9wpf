@@ -1,0 +1,12 @@
+<Window x:Class="ejercicio9wpf.Ejercicios.Ejercicio7CapturaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ejercicio 7 - Con captura" Height="200" Width="420"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="24" VerticalAlignment="Center">
+        <TextBlock Text="El botón provoca la misma excepción, pero try/catch la captura y muestra un mensaje."
+                   TextWrapping="Wrap" Margin="0,0,0,16" />
+        <Button Content="Provocar excepción capturada" HorizontalAlignment="Left"
+                Padding="14,8" Click="ThrowAndCatchException_Click" />
+    </StackPanel>
+</Window>

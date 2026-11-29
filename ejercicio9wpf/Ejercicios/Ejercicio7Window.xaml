@@ -1,0 +1,12 @@
+<Window x:Class="ejercicio9wpf.Ejercicios.Ejercicio7Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ejercicio 7 - Sin captura" Height="200" Width="420"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="24" VerticalAlignment="Center">
+        <TextBlock Text="Al pulsar el botón, la excepción no capturada cierra la aplicación."
+                   TextWrapping="Wrap" Margin="0,0,0,16" />
+        <Button Content="Provocar excepción sin captura" HorizontalAlignment="Left"
+                Padding="14,8" Click="ThrowException_Click" />
+    </StackPanel>
+</Window>
